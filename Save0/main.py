@@ -29,11 +29,12 @@ while True:
             elif planted in [Entities.Grass, Entities.Bush, Entities.Carrot, Entities.Pumpkin]:    
                 harvest()
             last_harvest = planted
-        if get_pos_y() != 0 and get_pos_y() != range(get_world_size())[-1] and get_pos_x() != 0 and get_pos_x() != range(get_world_size())[-1]:
+        if get_pos_y() not in [0,1,range(get_world_size())[-2],range(get_world_size())[-1]] and get_pos_x() not in [0,1,range(get_world_size())[-2],range(get_world_size())[-1]]:
             if resources[Items.Hay] > resources[Items.Wood] and resources[Items.Wood] >= get_cost(Entities.Carrot)[Items.Wood]:
                 if resources[Items.Wood] > resources[Items.Carrot] and resources[Items.Wood] >= get_cost(Entities.Carrot)[Items.Wood]:
                     if resources[Items.Carrot] > resources[Items.Pumpkin] and resources[Items.Carrot] >= (get_cost(Entities.Pumpkin)[Items.Carrot] * steps) * 2:
-                        max_pumpkin(steps, petals_dict)
+                        #max_pumpkin(steps, petals_dict)
+                        plant_pumpkin()
                     else:
                         plant_carrot()
                 else:
@@ -41,7 +42,7 @@ while True:
             else:
                 plant_hay()
         else:
-            if len(petals_dict) == (get_world_size() * 4) - 4:
+            if len(petals_dict) == ((get_world_size() * 4) - 4) + ((get_world_size() * 4) - 12):
                 power_up = False
             elif len(petals_dict) < 1:
                 power_up = True

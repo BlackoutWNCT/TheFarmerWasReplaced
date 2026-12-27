@@ -20,8 +20,8 @@ def harvest_pumpkin():
 
 def max_pumpkin(steps, petals_dict):
     biggy_p = False
-    dead_pumpkin = None
     while biggy_p == False:
+        dead_pumpkin = False
         for i in range(steps):
             if get_entity_type() != Entities.Pumpkin:
                 if get_entity_type() == Entities.Sunflower:
@@ -31,7 +31,7 @@ def max_pumpkin(steps, petals_dict):
                 plant_pumpkin()
                 dead_pumpkin = True
             advance()
-        if dead_pumpkin != True:
+        if dead_pumpkin == True:
             biggy_p = True
             rts()
             harvest()
